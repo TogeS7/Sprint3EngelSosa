@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda E.S - Iniciar Sesión</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<%- include('../partials/header') %>
+
+<main class="main-register">
+    <section class="card">
+        <h1>Iniciar Sesión</h1>
+        <form action="/" method="GET">
+            <input type="text" name="usuario" placeholder="Usuario o email" required>
+            <input type="password" name="password" placeholder="Contraseña" required>
+            <button type="submit">Iniciar Sesión</button>
+        </form>
+        <p class="login-link">
+            ¿No tenés cuenta? <a href="/register">Registrate</a>
+        </p>
+    </section>
+</main>
+
+<%- include('../partials/footer') %>
+
+</body>
+</html>

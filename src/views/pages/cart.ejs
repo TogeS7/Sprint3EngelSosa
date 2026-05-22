@@ -1,0 +1,62 @@
+<main class="cart-container">
+    <h1>Carrito de Compras</h1>
+
+    <% 
+    // 🛡️ TRUCO DE DEFENSA: Buscamos si la lista se llama 'cart' o 'cartItems'.
+    // Si ninguna de las dos existe, armamos un arreglo vacío para que no explote.
+    const listaCarrito = locals.cart || locals.cartItems || []; 
+    %>
+
+    <% if (listaCarrito.length === 0) { %>
+        <div style="text-align: center; padding: 50px;">
+            <p>Tu carrito está vacío en este momento.</p>
+            <br>
+            <a href="/" class="btn-agregar" style="text-decoration: none;">← Seguir comprando</a>
+        </div>
+    <% } else { %>
+
+    <section class="cart-list">
+        <% listaCarrito.forEach(item => { %>
+            <div class="cart-item">
+                <img src="<%= item.img ? item.img : '/img1.png' %>" alt="<%= item.nombre %>">
+
+                <div class="cart-info">
+                    <h3><%= item.nombre %></h3>
+
+                    <div class="quantity" style="display: flex; align-items: center; gap: 10px;">
+                        <form method="POST" action="/cart/decrease/<%= item.id %>" style="margin: 0;">
+                            <button type="submit" style="padding: 5px 10px; cursor: pointer;">-</button>
+                        </form>
+
+                        <span><%= item.cantidad || item.quantity %></span>
+
+                        <form method="POST" action="/cart/increase/<%= item.id %>" style="margin: 0;">
+                            <button type="submit" style="padding: 5px 10px; cursor: pointer;">+</button>
+                        </form>
+                    </div>
+                </div>
+
+                <p class="price" style="font-weight: bold;">
+                    <%= (item.precio * (item.cantidad || item.quantity)) %> PUNTOS
+                </p>
+            </div>
+        <% }) %>
+    </section>
+
+    <h2 style="text-align: right; margin-top: 20px;">
+        Total: <%= locals.total ? locals.total : 0 %> PUNTOS
+    </h2>
+
+    <div class="cart-actions" style="display: flex; gap: 15px; margin-top: 20px; justify-content: flex-end;">
+        <a href="/" class="btn" style="text-decoration: none;">← Volver al listado</a>
+
+        <form method="POST" action="/cart/clear" style="margin: 0;">
+            <button type="submit" class="btn" style="cursor: pointer; background: #dc3545; color: white; border: none; padding: 10px 20px; border-radius: 5px;">Vaciar carrito</button>
+        </form>
+
+        <a href="/checkout" class="btn primary btn-agregar" style="text-decoration: none;">Ir a Pagar</a>
+    </div>
+
+    <% } %>
+
+</main>

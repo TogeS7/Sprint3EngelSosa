@@ -1,0 +1,63 @@
+<main>
+    <section class="seccion-detalle">
+        <article class="tarjeta-detalle">
+            
+            <div class="detalle-imagen">
+                <img src="<%= productoPrincipal.img ? productoPrincipal.img : '/img1.png' %>" alt="<%= productoPrincipal.nombre %>">
+            </div>
+
+            <div class="detalle-info">
+                <span class="detalle-categoria">
+                    <%= productoPrincipal.categoria ? productoPrincipal.categoria.toUpperCase() : "SIN CATEGORÍA" %>
+                </span>
+                
+                <h1 class="detalle-titulo"><%= productoPrincipal.nombre %></h1>
+                
+                <div class="detalle-precio-caja">
+                    <span class="detalle-monto"><%= productoPrincipal.precio %></span>
+                    <span class="detalle-puntos">PUNTOS</span>
+                </div>
+
+                <p class="detalle-descripcion">
+                    <%= productoPrincipal.descripcion || 'Este producto no cuenta con una descripción detallada por el momento, pero garantizamos su excelente calidad y origen oficial.' %>
+                </p>
+
+                <form action="/cart/add/<%= productoPrincipal.id %>" method="POST" class="formulario-compra">
+                    <div class="selector-cantidad">
+                        <label for="cantidad">Cantidad:</label>
+                        <input type="number" id="cantidad" name="cantidad" value="1" min="1" max="10">
+                    </div>
+                    
+                    <button type="submit" class="btn-agregar">
+                        🛒 Añadir al Carrito
+                    </button>
+                </form>
+            </div>
+        </article>
+    </section>
+
+    <section class="seccion-productos">
+        <h2 class="titulo-seccion" style="font-weight: 500; font-size: 1.3rem;">Productos relacionados</h2>
+        
+        <% if (relacionados && relacionados.length > 0) { %>
+            <div class="grilla-productos">
+                <% relacionados.forEach(rel => { %>
+                    <a href="/infoprodu/<%= rel.id %>" class="enlace-tarjeta">
+                        <article class="tarjeta-producto">
+                            <img src="<%= rel.img ? rel.img : '/img1.png' %>" alt="<%= rel.nombre %>" class="imagen-producto">
+                            <div class="info-producto">
+                                <h3 class="nombre-producto"><%= rel.nombre %></h3>
+                                <div class="precio-puntos">
+                                    <span class="monto"><%= rel.precio %></span>
+                                    <span class="etiqueta-puntos">PUNTOS</span>
+                                </div>
+                            </div>
+                        </article>
+                    </a>
+                <% }) %>
+            </div>
+        <% } else { %>
+            <p style="text-align: center; color: #ccc; padding: 20px;">No hay productos relacionados disponibles en esta categoría.</p>
+        <% } %>
+    </section>
+</main>

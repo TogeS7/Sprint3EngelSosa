@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda E.S - Registro</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<%- include('../partials/header') %>
+
+<main class="main-register">
+    <section class="card">
+        <h1>¡Registrate!</h1>
+        <form id="registerForm" action="/register" method="POST">
+            <div>
+                <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+                <span id="nombreError" style="color: red; font-size: 12px;"></span>
+            </div>
+
+            <div>
+                <input type="text" id="apellido" name="apellido" placeholder="Tu apellido" required>
+                <span id="apellidoError" style="color: red; font-size: 12px;"></span>
+            </div>
+
+            <div>
+                <input type="email" id="email" name="email" placeholder="Tu email" required>
+                <span id="emailError" style="color: red; font-size: 12px;"></span>
+            </div>
+
+            <div>
+                <input type="password" id="password" name="password" placeholder="Tu contraseña" required>
+                <span id="passwordError" style="color: red; font-size: 12px;"></span>
+            </div>
+
+            <button type="submit" id="submitBtn" disabled>Crear Cuenta</button>
+        </form>
+
+        <p class="login-link">
+            ¿Ya tienes cuenta? <a href="/login">Inicia Sesión</a>
+        </p>
+    </section>
+</main>
+
+<%- include('../partials/footer') %>
+
+<script>
+    const form = document.getElementById('registerForm');
+    const submitBtn = document.getElementById('submitBtn');
+
+    const campos = {
+        nombre: document.getElementById('nombre'),
+        apellido: document.getElementById('apellido'),
+        email: document.getElementById('email'),
+        password: document.getElementById('password')
+    };
+
+    const SPECIAL_CHARS = /[!@#$%^&*()\,.?":{}<>|]/;
+    // 🔥 AGREGAMOS LOS NOMBRES DEL SITIO A LAS PROHIBIDAS
+    const FORBIDDEN = ['password', '1234', 'qwerty', 'tienda', 'tienda e.s', 'tiendaes'];
+    const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    function validarNombre(value) {
+        value = value.trim();
+        if (!value) return 'Campo requerido';
+        if (value.length < 2) return 'Mínimo 2 caracteres';
+        return null;
+    }
+
+    function validarApellido(value) {
+        value = value.trim();
+        if (!value) return 'Campo requerido';
+        if (value.length < 2) return 'Mínimo 2 caracteres';
+        return null;
+    }
+
+    function validarEmail(value) {
+        value = value.trim();
+        if (!value) return 'Campo requerido';
+        if (!EMAIL_REGEX.test(value)) return 'Email inválido';
+        return null;
+    }
+
+    // 🔥 AHORA RECIBE EL NOMBRE DEL USUARIO PARA VALIDARLO TAMBIÉN
+    function validarPassword(value, email, nombre) {
+        if (!value) return 'Campo requerido';
+        if (value.length < 8) return 'Mínimo 8 caracteres';
+        if (!/[a-zA-Z]/.test(value)) return 'Debe incluir una letra';
+        if (!/\d/.test(value)) return 'Debe incluir un número';
+        if (!SPECIAL_CHARS.test(value)) return 'Debe incluir un carácter especial';
+        if (FORBIDDEN.some(word => value.toLowerCase().includes(word))) return 'Contraseña no segura (palabra prohibida)';
+        if (value.toLowerCase() === email.toLowerCase()) return 'No puede ser igual al email';
+        
+        // Validación del nombre de usuario (si escribió algo en el campo nombre)
+        if (nombre.trim() !== '' && value.toLowerCase().includes(nombre.toLowerCase().trim())) {
+            return 'La contraseña no puede contener tu nombre';
+        }
+        
+        return null;
+    }
+
+    function validar(campo) {
+        const input = campos[campo];
+        const error = document.getElementById(campo + 'Error');
+        let resultado = null;
+
+        if (campo === 'nombre') resultado = validarNombre(input.value);
+        else if (campo === 'apellido') resultado = validarApellido(input.value);
+        else if (campo === 'email') resultado = validarEmail(input.value);
+        else if (campo === 'password') resultado = validarPassword(input.value, campos.email.value, campos.nombre.value);
+
+        error.textContent = resultado || '';
+        verificarFormulario();
+    }
+
+    function verificarFormulario() {
+        const esValido = Object.keys(campos).every(campo => {
+            if (!campos[campo].value.trim()) return false;
+            
+            let resultado = null;
+            if (campo === 'nombre') resultado = validarNombre(campos[campo].value);
+            else if (campo === 'apellido') resultado = validarApellido(campos[campo].value);
+            else if (campo === 'email') resultado = validarEmail(campos[campo].value);
+            else if (campo === 'password') resultado = validarPassword(campos[campo].value, campos.email.value, campos.nombre.value);
+            
+            return !resultado;
+        });
+
+        submitBtn.disabled = !esValido;
+    }
+
+    Object.keys(campos).forEach(campo => {
+        campos[campo].addEventListener('blur', () => validar(campo));
+        campos[campo].addEventListener('input', () => validar(campo));
+    });
+
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        Object.keys(campos).forEach(campo => validar(campo));
+        
+        if (!submitBtn.disabled) {
+            form.submit();
+        }
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,49 @@
+<main>
+    <section class="seccion-productos">
+        <h2 class="titulo-seccion" style="text-transform: capitalize;">Categoría: <%= category %></h2>
+        
+        <% if (products.length > 0) { %>
+            <div class="grilla-productos">
+                <% products.forEach(producto => { %>
+                    <article class="tarjeta-producto" style="position: relative; display: flex; flex-direction: column;">
+                        <% if (producto.stock === 0) { %>
+                            <div class="badge-stock" style="position: absolute; top: 10px; right: 10px; background: #e74c3c; color: white; padding: 2px 10px; border-radius: 5px; font-weight: bold; font-size: 14px; z-index: 10;">
+                                Sin stock
+                            </div>
+                        <% } %>
+
+                        <a href="/infoprodu/<%= producto.id %>" class="enlace-tarjeta" style="flex-grow: 1; text-decoration: none; color: inherit;">
+                            <img src="<%= producto.image ? producto.image : '/img1.png' %>" 
+                                 alt="<%= producto.name %>" 
+                                 class="imagen-producto <%= producto.stock === 0 ? 'img-sin-stock' : '' %>">
+                            
+                            <div class="info-producto" style="padding-bottom: 5px;">
+                                <h3 class="nombre-producto"><%= producto.name %></h3>
+                                <div class="precio-puntos">
+                                    <span class="monto"><%= producto.price.toLocaleString() %></span>
+                                    <span class="etiqueta-puntos">PUNTOS</span>
+                                </div>
+                            </div>
+                        </a>
+
+                        <div style="padding: 0 15px 15px;">
+                            <form action="/cart/add/<%= producto.id %>" method="POST" style="margin: 0;">
+                                <button type="submit" 
+                                        class="btn-comprar <%= producto.stock === 0 ? 'btn-agotado' : '' %>"
+                                        <%= producto.stock === 0 ? 'disabled' : '' %> 
+                                        style="width: 100%; padding: 8px; border: none; border-radius: 4px; font-weight: bold; color: white;">
+                                    <%= producto.stock === 0 ? 'Agotado' : 'Agregar al carrito' %>
+                                </button>
+                            </form>
+                        </div>
+                    </article>
+                <% }) %>
+            </div>
+        <% } else { %>
+            <div style="text-align: center; padding: 50px 20px;">
+                <h3 style="color: #555; font-weight: normal;">No hay productos disponibles en esta categoría por ahora.</h3>
+                <a href="/" class="btn-agregar" style="text-decoration: none; padding: 10px 20px; display: inline-block; margin-top: 15px;">Volver al inicio</a>
+            </div>
+        <% } %>
+    </section>
+</main>

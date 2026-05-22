@@ -1,0 +1,118 @@
+<main>
+    <br>
+    <section class="seccion-categorias" style="padding-top: 0;">
+        <div class="contenedor-categorias">
+            <a href="/categories/electronica" class="item-categoria">
+                <div class="icono-cat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><rect x="16" y="15" width="4" height="6" rx="1"/></svg></div>
+                <span class="texto-cat">Electrónica</span>
+            </a>
+            <a href="/categories/alimentos" class="item-categoria">
+                <div class="icono-cat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 8-1 8 1 8 1v2H4v-2zm0-4c0-3 3-5 8-5s8 2 8 5H4z"/></svg></div>
+                <span class="texto-cat">Alimentos</span>
+            </a>
+            <a href="/categories/bebidas" class="item-categoria">
+                <div class="icono-cat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8v10a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V8"/><path d="M16 10h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2"/><rect x="6" y="4" width="10" height="4" rx="1"/></svg></div>
+                <span class="texto-cat">Bebidas</span>
+            </a>
+            <a href="/categories/indumentaria" class="item-categoria">
+                <div class="icono-cat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.66 6.98l-3.32-1.66A2 2 0 0 0 15.55 5h-7.1a2 2 0 0 0-1.79.32L3.34 6.98a1 1 0 0 0-.45.8l.56 4.47a1 1 0 0 0 1.25.86l2.3-.57V20a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-7.46l2.3.57a1 1 0 0 0 1.25-.86l.56-4.47a1 1 0 0 0-.45-.8z"/></svg></div>
+                <span class="texto-cat">Indumentaria</span>
+            </a>
+            <a href="/categories/juegos" class="item-categoria">
+                <div class="icono-cat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="4"/><circle cx="17" cy="12" r="1"/><circle cx="14" cy="12" r="1"/><path d="M6 12h4m-2-2v4"/></svg></div>
+                <span class="texto-cat">Juegos</span>
+            </a>
+            <a href="/categories/automotor" class="item-categoria">
+                <div class="icono-cat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><path d="M12 15v7M8.5 10.5L3.5 7M15.5 10.5L20.5 7"/></svg></div>
+                <span class="texto-cat">Automotor</span>
+            </a>
+            <a href="/categories/hogar" class="item-categoria">
+                <div class="icono-cat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v2M2 14v4a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2zM6 12v-3m12 3v-3"/></svg></div>
+                <span class="texto-cat">Hogar</span>
+            </a>
+            <a href="/categories/otros" class="item-categoria">
+                <div class="icono-cat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg></div>
+                <span class="texto-cat">Otros</span>
+            </a>
+        </div>
+    </section>
+
+    <section class="seccion-productos">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; margin-bottom: 20px; gap: 10px;">
+            <h2 class="titulo-seccion" style="margin: 0;">Te puede interesar</h2>
+            <div class="ordenamiento" style="display: flex; gap: 15px;">
+                <a href="/?sort=asc" class="link-orden <%= locals.sort === 'asc' ? 'orden-activo' : '' %>">
+                    🔽 Menor precio
+                </a>
+                <a href="/?sort=desc" class="link-orden <%= locals.sort === 'desc' ? 'orden-activo' : '' %>">
+                    🔼 Mayor precio
+                </a>
+            </div>
+        </div>
+
+        <div class="grilla-productos">
+            <% sugeridos.forEach(producto => { %>
+                <article class="tarjeta-producto" style="position: relative; display: flex; flex-direction: column;">
+                    <% if (producto.stock === 0) { %>
+                        <div class="badge-stock" style="position: absolute; top: 10px; right: 10px; background: #e74c3c; color: white; padding: 2px 10px; border-radius: 5px; font-weight: bold; font-size: 14px; z-index: 10;">
+                            Sin stock
+                        </div>
+                    <% } %>
+
+                    <a href="/infoprodu/<%= producto.id %>" class="enlace-tarjeta" style="flex-grow: 1; text-decoration: none; color: inherit;">
+                        <img src="<%= producto.image ? producto.image : '/img1.png' %>" alt="<%= producto.name %>" class="imagen-producto <%= producto.stock === 0 ? 'img-sin-stock' : '' %>">
+                        <div class="info-producto" style="padding-bottom: 5px;">
+                            <h3 class="nombre-producto"><%= producto.name %></h3>
+                            <div class="precio-puntos">
+                                <span class="monto"><%= (producto.price || 0).toLocaleString() %></span>
+                                <span class="etiqueta-puntos">PUNTOS</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <div style="padding: 0 15px 15px;">
+                        <form action="/cart/add/<%= producto.id %>" method="POST" style="margin: 0;">
+                            <button type="submit" class="btn-comprar <%= producto.stock === 0 ? 'btn-agotado' : '' %>" <%= producto.stock === 0 ? 'disabled' : '' %> style="width: 100%; padding: 8px; border: none; border-radius: 4px; font-weight: bold; color: white;">
+                                <%= producto.stock === 0 ? 'Agotado' : 'Agregar al carrito' %>
+                            </button>
+                        </form>
+                    </div>
+                </article>
+            <% }) %>
+        </div>
+    </section>
+
+    <section class="seccion-productos">
+        <h2 class="titulo-seccion">Los más pedidos</h2>
+        <div class="grilla-productos">
+            <% masPedidos.forEach(producto => { %>
+                <article class="tarjeta-producto" style="position: relative; display: flex; flex-direction: column;">
+                    <% if (producto.stock === 0) { %>
+                        <div class="badge-stock" style="position: absolute; top: 10px; right: 10px; background: #e74c3c; color: white; padding: 2px 10px; border-radius: 5px; font-weight: bold; font-size: 14px; z-index: 10;">
+                            Sin stock
+                        </div>
+                    <% } %>
+
+                    <a href="/infoprodu/<%= producto.id %>" class="enlace-tarjeta" style="flex-grow: 1; text-decoration: none; color: inherit;">
+                        <img src="<%= producto.image ? producto.image : '/img1.png' %>" alt="<%= producto.name %>" class="imagen-producto <%= producto.stock === 0 ? 'img-sin-stock' : '' %>">
+                        <div class="info-producto" style="padding-bottom: 5px;">
+                            <h3 class="nombre-producto"><%= producto.name %></h3>
+                            <div class="precio-puntos">
+                                <span class="monto"><%= (producto.price || 0).toLocaleString() %></span>
+                                <span class="etiqueta-puntos">PUNTOS</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <div style="padding: 0 15px 15px;">
+                        <form action="/cart/add/<%= producto.id %>" method="POST" style="margin: 0;">
+                            <button type="submit" class="btn-comprar <%= producto.stock === 0 ? 'btn-agotado' : '' %>" <%= producto.stock === 0 ? 'disabled' : '' %> style="width: 100%; padding: 8px; border: none; border-radius: 4px; font-weight: bold; color: white;">
+                                <%= producto.stock === 0 ? 'Agotado' : 'Agregar al carrito' %>
+                            </button>
+                        </form>
+                    </div>
+                </article>
+            <% }) %>
+        </div>
+    </section>
+</main>
